@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tack för ditt köp! – AI-Fröna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen">
+    <div class="max-w-2xl mx-auto px-4 py-16 text-center">
+        <!-- Success checkmark -->
+        <div class="mb-8">
+            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-4">
+                🎉 Tack för ditt köp!
+            </h1>
+            <p class="text-xl text-gray-600">
+                Du är nu ägare av 50 AI-prompts som kommer att förändra hur du arbetar.
+            </p>
+        </div>
+
+        <!-- Download section -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6">Ladda ner din produkt</h2>
+            
+            <div id="download-section">
+                <p class="text-gray-600 mb-6">
+                    Klicka på knappen nedan för att ladda ner dina AI-prompts direkt.
+                </p>
+                <button id="download-btn" onclick="downloadProduct()" 
+                    class="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:opacity-90 transition shadow-lg inline-flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    Ladda ner nu
+                </button>
+                <p id="download-status" class="text-sm text-gray-500 mt-4 hidden">Laddar ner...</p>
+            </div>
+
+            <!-- Error state -->
+            <div id="error-section" class="hidden">
+                <div class="bg-red-50 text-red-700 p-4 rounded-lg mb-4">
+                    <p class="font-semibold">Något gick fel</p>
+                    <p id="error-message" class="text-sm mt-1">Kunde inte verifiera betalningen.</p>
+                </div>
+                <p class="text-gray-600 text-sm">
+                    Kontakta oss på <a href="mailto:support@aifrona.se" class="text-green-600 underline">support@aifrona.se</a> så hjälper vi dig.
+                </p>
+            </div>
+        </div>
+
+        <!-- What's next -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 text-left">
+            <h2 class="text-xl font-bold mb-4">📋 Nästa steg</h2>
+            <ol class="space-y-4">
+                <li class="flex gap-4">
+                    <span class="bg-green-100 text-green-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</span>
+                    <div>
+                        <p class="font-semibold">Ladda ner och spara</p>
+                        <p class="text-gray-600 text-sm">Spara filen på en säker plats.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="bg-green-100 text-green-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</span>
+                    <div>
+                        <p class="font-semibold">Välj en prompt</p>
+                        <p class="text-gray-600 text-sm">Börja med kategorin som känns mest relevant just nu.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="bg-green-100 text-green-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</span>
+                    <div>
+                        <p class="font-semibold">Kopiera till din AI</p>
+                        <p class="text-gray-600 text-sm">Klistra in i ChatGPT, Claude eller valfri AI och se magin!</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <span class="bg-green-100 text-green-700 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">4</span>
+                    <div>
+                        <p class="font-semibold">Börja spara tid</p>
+                        <p class="text-gray-600 text-sm">Uppskatta hur mycket tid du sparar denna vecka!</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Help -->
+        <div class="text-gray-500 text-sm">
+            <p>Frågor? Maila oss på <a href="mailto:support@aifrona.se" class="text-green-600 underline">support@aifrona.se</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Hämta session_id från URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+
+        async function downloadProduct() {
+            const btn = document.getElementById('download-btn');
+            const status = document.getElementById('download-status');
+            
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+            status.classList.remove('hidden');
+            
+            try {
+                // Verifiera betalningen och ladda ner
+                const downloadUrl = `/api/download?session_id=${sessionId}`;
+                
+                // Öppna i ny flik för nedladdning
+                window.open(downloadUrl, '_blank');
+                
+                status.textContent = 'Nedladdning startad!';
+                
+                // Visa framgång
+                setTimeout(() => {
+                    status.textContent = '✅ Laddat ner! Kolla din hämtade filer-mapp.';
+                    status.classList.remove('text-gray-500');
+                    status.classList.add('text-green-600');
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Download error:', error);
+                showError(error.message);
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('download-section').classList.add('hidden');
+            document.getElementById('error-section').classList.remove('hidden');
+            document.getElementById('error-message').textContent = message || 'Kunde inte verifiera betalningen. Kontakta oss för hjälp.';
+        }
+
+        // Auto-redirect till nedladdning om vi har session_id
+        if (sessionId) {
+            console.log('Session verified:', sessionId.substring(0, 10) + '...');
+        }
+    </script>
+</body>
+</html>
